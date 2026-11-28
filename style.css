@@ -1,0 +1,225 @@
+/* One token layer for all three pages. Light is the base, dark swaps semantics only. */
+:root {
+  /* primitives */
+  --ink-950: #14161c;
+  --ink-800: #2a2e37;
+  --ink-600: #4a505c;
+  --ink-200: #d9dce2;
+  --paper-50: #faf8f4;
+  --paper-100: #f0ece4;
+  --gold-700: #7a5a1f;
+  --gold-300: #d2b27a;
+
+  /* semantic */
+  --surface-page: var(--paper-50);
+  --surface-raised: var(--paper-100);
+  --text-primary: var(--ink-950);
+  --text-secondary: var(--ink-600);
+  --text-link: var(--gold-700);
+  --border-default: var(--ink-200);
+  --focus-ring: var(--gold-700);
+
+  /* type: major third, 16px base */
+  --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-5xl: 3rem;
+
+  /* spacing: 4px base */
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --radius-sm: 0.25rem;
+  --border-width: 1px;
+  --focus-width: 3px;
+  --measure: 65ch;
+  --duration-fast: 150ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --surface-page: var(--ink-950);
+    --surface-raised: var(--ink-800);
+    --text-primary: var(--paper-100);
+    --text-secondary: var(--ink-200);
+    --text-link: var(--gold-300);
+    --border-default: var(--ink-600);
+    --focus-ring: var(--gold-300);
+  }
+}
+
+:root[data-theme="dark"] {
+  --surface-page: var(--ink-950);
+  --surface-raised: var(--ink-800);
+  --text-primary: var(--paper-100);
+  --text-secondary: var(--ink-200);
+  --text-link: var(--gold-300);
+  --border-default: var(--ink-600);
+  --focus-ring: var(--gold-300);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--text-base);
+  line-height: 1.5;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh;
+  padding-inline: var(--space-4);
+}
+
+.site-header,
+main,
+.site-footer {
+  inline-size: 100%;
+  max-inline-size: var(--measure);
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block: var(--space-6);
+  border-block-end: var(--border-width) solid var(--border-default);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+main {
+  flex: 1;
+  padding-block: var(--space-12);
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-5xl);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-block: 0 var(--space-6);
+}
+
+h2 {
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: 1.25;
+  margin-block: var(--space-12) var(--space-3);
+}
+
+p,
+ul {
+  margin-block: 0 var(--space-4);
+}
+
+ul {
+  padding-inline-start: var(--space-6);
+}
+
+li + li {
+  margin-block-start: var(--space-2);
+}
+
+.lead {
+  font-size: var(--text-xl);
+  color: var(--text-secondary);
+}
+
+.meta {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.note {
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--surface-raised);
+}
+
+a {
+  color: var(--text-link);
+  text-underline-offset: 0.2em;
+  overflow-wrap: anywhere;
+  transition: text-decoration-thickness var(--duration-fast) ease-out;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+.site-nav a,
+.site-footer a {
+  display: inline-block;
+  min-block-size: 1.5rem;
+}
+
+.site-footer {
+  padding-block: var(--space-8);
+  border-block-start: var(--border-width) solid var(--border-default);
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@media (min-width: 48rem) {
+  h1 {
+    font-size: 3.75rem;
+  }
+
+  main {
+    padding-block: var(--space-16);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a {
+    transition: none;
+  }
+}
